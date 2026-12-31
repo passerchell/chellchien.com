@@ -10,8 +10,8 @@ Parameters:
     Description: Route 53 裡這個網域的 hosted zone ID
   GitHubRepo:
     Type: String
-    Default: passerchell/chellchien.com
-    Description: 可以部署的 GitHub repo（擁有者/名稱）
+    Default: passerchell@43977417/chellchien.com@1519112399
+    Description: 可以部署的 GitHub repo，格式是 擁有者@ID/名稱@ID（2026-07-15 之後建立的 repo，GitHub 的 OIDC 會帶 ID）
   CreateOidcProvider:
     Type: String
     AllowedValues: ["true", "false"]
