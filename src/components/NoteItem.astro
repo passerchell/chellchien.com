@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StageIcon from './StageIcon.astro';
+
+interface Props { note: CollectionEntry<'notes'> }
+const { note } = Astro.props;
+const { title, topic, stage, summary, draft } = note.data;
+const label = { seed: 'Seed 學習中', growing: 'Growing 持續整理', evergreen: 'Evergreen 成熟筆記' }[stage];
+---
+<li class="note" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid #DDE9E3">
+  <StageIcon stage={stage} />
+  <div style="min-width: 0">
+    <p style="margin: 0; font-size: 14px; font-weight: 600; color: #2A6F5E">{topic}，{label}</p>
+    <h3 style="margin: 0; font-size: 18px; line-height: 1.5; font-weight: 700">{draft ? title : <a href={`/notes/${note.id}/`}>{title}</a>}</h3>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #405651">{summary}</p>
+  </div>
+</li>

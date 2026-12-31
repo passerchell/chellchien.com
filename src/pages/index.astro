@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import NoteItem from '../components/NoteItem.astro';
+import StageIcon from '../components/StageIcon.astro';
+import flow from '../assets/flow.webp';
+import giraffe from '../assets/giraffe.jpg';
+import hero from '../assets/hero.jpg';
+
+const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+---
+<Base title="Chell Chien｜個人數位工作室" description="簡瑋靜（Chell Chien）的個人數位工作室：經費管理系統、雲端與程式學習筆記，還有編織作品。">
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><defs><clipPath id="slant" clipPathUnits="objectBoundingBox"><path d="M.125 .012L.955 0Q1 0 .996 .08L.95 .93Q.945 1 .9 1L.04 1Q-.005 1 .004 .92L.072 .09Q.08 .015 .125 .012Z"/></clipPath></defs></svg>
+
+<div style="position: relative; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 1536 660" class="arcs" preserveAspectRatio="xMaxYMin slice" style="position: absolute; left: 0; top: 0; width: 100%"><circle cx="1470" cy="40" r="430" fill="#E0EFE8"/><circle cx="1600" cy="60" r="330" fill="#C9E6DB"/><circle cx="850" cy="560" r="290" fill="#D5EBE2"/><circle cx="900" cy="640" r="230" fill="#BFE2D5"/></svg>
+
+<Header current="home" />
+
+<main>
+<section class="wrap g12 hero" style="padding-top: 28px; padding-bottom: 40px; align-items: center">
+<div class="c-hl" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #2A6F5E">LEARNING × TECHNOLOGY × CREATIVITY</p>
+<h1 style="margin: 0; font-size: clamp(28px, 3.52cqw, 54px); line-height: 1.14; font-weight: 800; letter-spacing: -0.03em">Understand the problem.<br><span style="color: #3F957D">Build</span> the solution.</h1>
+<p style="margin: 4px 0 0; font-size: 22px; line-height: 1.5; font-weight: 700">從理解問題開始，把想法一步步實現。</p>
+<p style="margin: 0; max-width: 32em; font-size: 17px; color: #405651">我是 Chell。這裡是我的個人數位工作室，放我做的系統、學習筆記，還有編織創作。</p>
+<a class="btn mint" href="#projects" style="margin-top: 10px; min-height: 54px; padding: 0 30px; font-size: 17px; box-shadow: 0 8px 20px rgba(31,61,56,.14)">探索我的作品 <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<div class="c-hr" style="position: relative">
+<Image src={hero} alt="窗邊的木桌上有綠色盆栽、開著預算分析助手的筆電、馬克杯與薄荷綠毛線球" style="display: block; width: 100%; aspect-ratio: 1.78; object-fit: cover; clip-path: url(#slant)" widths={[640,960,1320]} sizes="(max-width: 760px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+</div>
+</section>
+
+<section id="projects" class="wrap" style="padding-bottom: 44px">
+<article class="fcard g12" style="background: #FFFFFF; border: 1px solid #DDE9E3; border-radius: 20px; box-shadow: 0 14px 36px rgba(31,61,56,.09); padding: 26px 32px; align-items: center">
+<div class="c-f1" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<p style="margin: 0; padding: 3px 12px; border-radius: 6px; background: #E0EFE8; font-size: 13px; font-weight: 700; letter-spacing: 0.02em">精選專題</p>
+<h2 style="margin: 0; font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em">Budget Intelligence System</h2>
+<p style="margin: 0; font-size: 17px; color: #405651">AI 輔助的經費管理平台「預算分析助手」，讓繁瑣的財務資料變得清楚可查。</p>
+<ul aria-label="使用技術" style="list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.5">
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">Python</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">MySQL</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">Docker</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">AWS</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">OpenAI API</li>
+</ul>
+</div>
+<div class="c-f2 rule">
+<div style="display: flex; align-items: center; gap: 14px"><span style="font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">75</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#91D1BE"/><path d="M9 15.5l4.2 4L21 11" fill="none" stroke="#1F3D38" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p style="margin: 8px 0 0; font-weight: 500; line-height: 1.55">筆餘額比對<br>逐格一致</p>
+</div>
+<Image class="c-f3" src={flow} alt="系統架構插畫：試算表匯入資料庫，再部署到雲端" style="display: block; width: 100%; max-width: 420px; justify-self: center" width={640} />
+<div class="c-f4" style="display: flex; justify-content: flex-end"><a class="btn dark" href="/projects/budget-assistant/">查看專案詳情 <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</article>
+</section>
+</main>
+</div>
+
+<div class="wrap g12" style="padding-top: 0; padding-bottom: 40px; align-items: stretch">
+<section id="notes" class="c-w7 ncard" style="background: #FFFFFF; border: 1px solid #DDE9E3; border-radius: 20px; padding: 26px 32px 18px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: 6px">
+<div><h2 style="margin: 0; font-size: 28px; line-height: 1.35; font-weight: 800; letter-spacing: -0.01em">最新學習筆記</h2><p style="margin: 2px 0 0; color: #405651">學習筆記會隨著理解長大。</p></div>
+<ul aria-label="筆記成熟度圖例" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-weight: 600">{(['seed', 'growing', 'evergreen'] as const).map((s) => <li style="display: flex; align-items: center; gap: 6px"><StageIcon stage={s} size={24} />{s[0].toUpperCase() + s.slice(1)}</li>)}</ul>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">{notes.map((n) => <NoteItem note={n} />)}</ul>
+</section>
+<section id="studio" class="c-w5 studio" style="background: #E0EFE8; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<Image src={giraffe} alt="用鉤針織的長頸鹿玩偶，坐在淺灰綠色沙發上" style="display: block; width: 100%; flex: 6 1 0; min-height: 300px; object-fit: cover; object-position: 50% 4%" widths={[480,800,1000]} sizes="(max-width: 1180px) 100vw, 560px" />
+<div style="flex: 4 1 0; padding: 22px 28px 26px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px">
+<h2 style="margin: 0; font-size: 28px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em">Creative Studio</h2>
+<p style="margin: 0 0 10px">毛帽、提袋、玩偶，都是我一針一針織出來的。我是日本 JHIA 認定的鉤針編織講師，之後想用程式幫忙畫織圖。</p>
+<a class="btn dark" href="/studio/">探索編織作品 <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+</section>
+</div>
+
+<section id="about" class="wrap" style="padding-bottom: 48px">
+<div class="g12" style="border-top: 1px solid #BFD9CF; padding-top: 30px; align-items: start">
+<div class="c-w5">
+<h2 style="margin: 0 0 8px; font-size: 28px; line-height: 1.35; font-weight: 800; letter-spacing: -0.01em">關於我</h2>
+<p style="margin: 0 0 18px; color: #405651">十年以上的行政與專案管理經驗，現在結合資料工程與雲端技術。我喜歡把複雜的事整理好，讓別人好用。</p>
+<a class="btn dark" href="https://passerchell.github.io/Resume/README_ZH">查看完整履歷 <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+<ol class="c-w7" aria-label="經歷摘要" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 32px; font-size: 15px; line-height: 1.6">
+<li><span style="font-weight: 600; color: #2A6F5E">2025 – 現在</span><h3 style="margin: 0; font-size: 17px; font-weight: 700">資料工程與 AWS 雲端</h3><span style="color: #405651">完成資料工程師班 207 小時，正在學 AWS</span></li>
+<li><span style="font-weight: 600; color: #2A6F5E">2019 – 現在</span><h3 style="margin: 0; font-size: 17px; font-weight: 700">中央研究院資訊科學研究所</h3><span style="color: #405651">研究室行政助理，負責三間實驗室</span></li>
+<li><span style="font-weight: 600; color: #2A6F5E">2017 – 2019</span><h3 style="margin: 0; font-size: 17px; font-weight: 700">臺北市立圖書館總館</h3><span style="color: #405651">企劃實境解謎活動，1,300+ 人參與</span></li>
+<li><span style="font-weight: 600; color: #2A6F5E">2014 – 2016</span><h3 style="margin: 0; font-size: 17px; font-weight: 700">網站主編、網站維運暨專案助理</h3><span style="color: #405651">法亞科技整合行銷、愛爾達科技</span></li>
+</ol>
+</div>
+</section>
+
+</Base>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import { original, fromPattern, more } from '../data/works';
+---
+<Base title="Creative Studio｜Chell Chien" description="Chell Chien 的編織作品：自己設計的毛衣與毛帽，以及依織圖完成的提袋與玩偶。">
+  <Header current="studio" />
+  <main class="wrap" style="padding-top: 28px; padding-bottom: 56px">
+    <h1 style="margin: 0; font-size: clamp(34px, 3.6cqw, 54px); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em">Creative Studio</h1>
+    <p style="margin: 10px 0 32px; font-size: 18px; color: #405651">這裡是我的編織作品。編織和寫程式很像：先看懂結構，再一步一步做出來。</p>
+    <section style="margin-bottom: 52px">
+      <h2 class="sec">自己設計</h2>
+      <p class="sub">我排花樣、算尺寸做的毛衣，還有參考書中圖樣設計的毛帽。</p>
+      <WorkGrid works={original} />
+    </section>
+    <section>
+      <h2 class="sec">跟著織圖做</h2>
+      <p class="sub">依書籍和織圖完成的作品，有些再改成自己喜歡的樣子。</p>
+      <WorkGrid works={fromPattern} />
+    </section>
+    <section style="margin-top: 52px">
+      <h2 class="sec">更多作品</h2>
+      <p class="sub">這些年陸續完成的衣物、包包和玩偶。</p>
+      <WorkGrid works={more} />
+    </section>
+  </main>
+</Base>

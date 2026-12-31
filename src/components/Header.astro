@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+
+// Notes 選單在第一篇筆記發布後才會出現，避免點進空頁
+const published = await getCollection('notes', ({ data }) => !data.draft);
+const links = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'projects', label: 'Projects', href: '/projects/budget-assistant/' },
+  ...(published.length ? [{ id: 'notes', label: 'Notes', href: '/notes/' }] : []),
+  { id: 'studio', label: 'Studio', href: '/studio/' },
+  { id: 'about', label: 'About', href: '/#about' },
+];
+---
+<header class="wrap" style="padding-top: 18px; padding-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px">
+<a href="/" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 800; font-size: 24px; letter-spacing: -0.01em; text-decoration: none">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 30 30"><path d="M15 28V15" fill="none" stroke="#1F3D38" stroke-width="2.5" stroke-linecap="round"/><path d="M15 17C6 17 2 12 2 4c8 0 13 4 13 13z" fill="#1F3D38"/><path d="M15 20c0-7 4-11 13-11 0 7-5 11-13 11z" fill="#91D1BE"/></svg>
+Chell Chien</a>
+<nav class="nav" aria-label="主選單" style="display: flex; flex-wrap: wrap; gap: 0 36px">
+{links.map((l) => (
+<a href={l.href} aria-current={l.id === current ? 'page' : undefined}>{l.label}</a>
+))}
+</nav>
+<a class="btn dark" href="mailto:ching.0812p@gmail.com" style="min-height: 44px"><svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14"><rect x="1" y="1" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 3l7 5 7-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Contact</a>
+</header>

@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import type { Work } from '../data/works';
+
+interface Props { works: Work[] }
+const { works } = Astro.props;
+---
+<div class="g12" style="row-gap: 32px">
+  {works.map((w) => (
+    <figure class="fig" style={`margin: 0; grid-column: span ${w.span}`}>
+      <Image src={w.img} alt={w.alt} widths={[400, 700, 1000]} sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 40vw"
+        style={`display: block; width: 100%; height: ${w.height}px; object-fit: cover; object-position: ${w.pos ?? '50% 50%'}; border-radius: 18px`} />
+      <figcaption style="padding: 12px 4px 0">
+        <h3 style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 700">{w.title}</h3>
+        <p style="margin: 0; font-size: 15px; color: #405651">{w.note}</p>
+      </figcaption>
+    </figure>
+  ))}
+</div>

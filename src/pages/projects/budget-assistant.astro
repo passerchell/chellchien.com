@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import appShot from '../../assets/app-shot.png';
+import chat from '../../assets/chat.webp';
+import db from '../../assets/db.webp';
+import list from '../../assets/list.webp';
+import shield from '../../assets/shield.webp';
+---
+<Base title="Budget Intelligence System｜Chell Chien" description="預算分析助手：把散在試算表裡的經費，變成能用圖表和 AI 問答查詢的系統。Python、MySQL、Docker、AWS。">
+<Header current="projects" />
+<main>
+<section class="wrap g12" style="padding-top: 24px; padding-bottom: 48px; align-items: center">
+<div class="c-hl" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<a href="/" style="padding: 8px 0; font-weight: 600">返回首頁</a>
+<h1 style="margin: 0; font-size: clamp(32px, 3.5cqw, 52px); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em">Budget Intelligence System</h1>
+<p style="margin: 0; font-size: 22px; font-weight: 700">預算分析助手</p>
+<p style="margin: 0; font-size: 17px; max-width: 34em; color: #405651">多個計畫的經費散在試算表裡，查一次餘額就要人工對一次帳。同事照舊填表，系統負責檢查、匯入、計算，再用圖表和 AI 問答查詢。</p>
+<ul aria-label="使用技術" style="list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.5">
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">Python</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">Streamlit</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">MySQL</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">Docker</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">AWS</li>
+<li style="padding: 4px 14px; border: 1px solid #91D1BE; border-radius: 999px">OpenAI API</li>
+</ul>
+</div>
+<figure class="c-hr" style="margin: 0"><Image src={appShot} alt="上傳匯入畫面，檢查通過後才出現確認匯入按鈕" style="display: block; width: 100%; box-sizing: border-box; aspect-ratio: 1.95; object-fit: cover; object-position: left top; border: 1px solid #DDE9E3; border-radius: 18px; box-shadow: 0 14px 36px rgba(31,61,56,.09)" widths={[640,1010]} sizes="(max-width: 760px) 100vw, 50vw" /><figcaption style="margin-top: 10px; font-size: 14px; color: #405651">上傳匯入畫面，人名與金額皆為虛構</figcaption></figure>
+</section>
+
+<section class="wrap" style="padding-bottom: 48px">
+<dl class="g12" style="margin: 0; background: #FFFFFF; border: 1px solid #DDE9E3; border-radius: 18px; padding: 24px 32px">
+<div class="c-n" style="display: flex; flex-direction: column-reverse; justify-content: flex-end"><dt>筆餘額比對，逐格一致</dt><dd style="margin: 0; font-size: 46px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em">75</dd></div>
+<div class="c-n" style="display: flex; flex-direction: column-reverse; justify-content: flex-end"><dt>張資料表，正規化設計</dt><dd style="margin: 0; font-size: 46px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em">10</dd></div>
+<div class="c-n" style="display: flex; flex-direction: column-reverse; justify-content: flex-end"><dt>個 AI 查詢工具</dt><dd style="margin: 0; font-size: 46px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em">7</dd></div>
+<div class="c-n" style="display: flex; flex-direction: column-reverse; justify-content: flex-end"><dt>個容器，各自分工</dt><dd style="margin: 0; font-size: 46px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em">3</dd></div>
+</dl>
+</section>
+
+<section class="wrap g12" style="padding-bottom: 48px">
+<div class="c-t"><h2 style="margin: 0 0 8px; font-size: 24px; font-weight: 700">問題</h2><p style="margin: 0; color: #405651">我在研究室負責三間實驗室的經費。資料散在不同的試算表裡，有人問一句「還剩多少錢」，就要重新對一次帳。</p></div>
+<div class="c-t"><h2 style="margin: 0 0 8px; font-size: 24px; font-weight: 700">做法</h2><p style="margin: 0; color: #405651">上傳試算表後，系統先檢查，再匯入資料庫，最後和原表逐格對帳。查詢可以看圖表，也可以直接用問的。</p></div>
+<div class="c-t"><h2 style="margin: 0 0 8px; font-size: 24px; font-weight: 700">目前進度</h2><p style="margin: 0; color: #405651">2026 年 12 月第一次在 AWS 台北區域跑通，預計 2027 年 1 月正式上線。雲端展示版只放虛構資料。</p></div>
+</section>
+
+<section class="wrap" style="padding-bottom: 48px">
+<div style="background: #1F3D38; border-radius: 20px; padding: 32px; box-sizing: border-box; color: #FFFFFF">
+<h2 style="margin: 0 0 4px; font-size: 24px; line-height: 1.4; font-weight: 700">第一次在 AWS 跑通的架構</h2>
+<p style="margin: 0 0 20px; color: #CFE6DE">主機不對外開任何連接埠，資料庫放在私有子網路，只接受主機連線。</p>
+<div tabindex="0" role="group" aria-label="架構圖，可左右捲動" style="overflow-x: auto">
+<div style="position: relative; width: 1056px; height: 376px; margin: 0 auto; font-size: 15px; line-height: 22px">
+<div style="position: absolute; left: 440px; top: 8px; width: 616px; height: 240px; box-sizing: border-box; border: 1px solid #6E9A8E; border-radius: 16px"></div>
+<div style="position: absolute; left: 464px; top: 52px; width: 264px; height: 176px; box-sizing: border-box; background: #2A4F48; border-radius: 12px"></div>
+<div style="position: absolute; left: 792px; top: 52px; width: 240px; height: 176px; box-sizing: border-box; background: #2A4F48; border-radius: 12px"></div>
+<svg role="img" aria-label="從瀏覽器到 Session Manager" width="63" height="8" viewBox="0 0 63 8" preserveAspectRatio="none" style="position: absolute; left: 168px; top: 152px; width: 63px; height: 8px; overflow: visible; fill: none; stroke: #91D1BE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#91D1BE" stroke="none" style="stroke: none; fill: #91D1BE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 59 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="從 Session Manager 到 EC2" width="87" height="8" viewBox="0 0 87 8" preserveAspectRatio="none" style="position: absolute; left: 400px; top: 152px; width: 87px; height: 8px; overflow: visible; fill: none; stroke: #91D1BE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#91D1BE" stroke="none" style="stroke: none; fill: #91D1BE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 83 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="從 EC2 到 RDS MySQL，連接埠 3306" width="111" height="8" viewBox="0 0 111 8" preserveAspectRatio="none" style="position: absolute; left: 704px; top: 152px; width: 111px; height: 8px; overflow: visible; fill: none; stroke: #91D1BE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#91D1BE" stroke="none" style="stroke: none; fill: #91D1BE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 107 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="從 EC2 到 OpenAI API，用於 AI 問答" width="8" height="95" viewBox="0 0 8 95" preserveAspectRatio="none" style="position: absolute; left: 592px; top: 208px; width: 8px; height: 95px; overflow: visible; fill: none; stroke: #91D1BE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#91D1BE" stroke="none" style="stroke: none; fill: #91D1BE; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 91" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<div style="position: absolute; left: 0px; top: 112px; width: 168px; height: 88px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; color: #1F3D38; border-radius: 12px"><span><b>瀏覽器</b><br>開啟網頁</span></div>
+<div style="position: absolute; left: 232px; top: 112px; width: 168px; height: 88px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; color: #1F3D38; border-radius: 12px"><span><b>Session Manager</b><br>加密通道</span></div>
+<div style="position: absolute; left: 488px; top: 104px; width: 216px; height: 104px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #91D1BE; color: #1F3D38; border-radius: 12px"><span><b>EC2，Docker Compose</b><br>web、etl、rules</span></div>
+<div style="position: absolute; left: 816px; top: 112px; width: 192px; height: 88px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #91D1BE; color: #1F3D38; border-radius: 12px"><span><b>RDS MySQL 8.4</b><br>查詢帳號唯讀</span></div>
+<div style="position: absolute; left: 488px; top: 304px; width: 216px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; color: #1F3D38; border-radius: 12px"><span><b>OpenAI API</b></span></div>
+<div style="position: absolute; left: 464px; top: 18px; width: 60px; font-size: 14px; color: #CFE6DE">VPC</div>
+<div style="position: absolute; left: 480px; top: 64px; width: 120px; font-size: 14px; color: #CFE6DE">公有子網路</div>
+<div style="position: absolute; left: 808px; top: 64px; width: 120px; font-size: 14px; color: #CFE6DE">私有子網路</div>
+<div style="position: absolute; left: 738px; top: 126px; width: 44px; text-align: center; font-family: 'Manrope Variable', sans-serif; font-size: 14px; color: #CFE6DE">3306</div>
+<div style="position: absolute; left: 608px; top: 264px; width: 240px; font-size: 14px; color: #CFE6DE">理解問題，決定用哪個工具</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom: 56px">
+<h2 style="margin: 0 0 20px; font-size: 28px; font-weight: 700">設計決策</h2>
+<div class="g12" style="row-gap: 24px">
+<article class="c-hl" style="display: flex; gap: 20px; align-items: flex-start; background: #FFFFFF; border: 1px solid #DDE9E3; border-radius: 16px; padding: 22px 24px"><Image src={chat} alt="" style="width: 72px; height: 72px; flex: none" width={144} /><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">為什麼不讓 AI 算數字？</h3><p style="margin: 0; color: #405651">數字一律由 SQL 計算，AI 只理解問題、解釋結果。</p></div></article>
+<article class="c-hl" style="display: flex; gap: 20px; align-items: flex-start; background: #FFFFFF; border: 1px solid #DDE9E3; border-radius: 16px; padding: 22px 24px"><Image src={db} alt="" style="width: 72px; height: 72px; flex: none" width={144} /><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">為什麼同事還是填試算表？</h3><p style="margin: 0; color: #405651">使用者沒有程式背景，試算表是他們最熟的工具，改變的是後面的系統。</p></div></article>
+<article class="c-hl" style="display: flex; gap: 20px; align-items: flex-start; background: #FFFFFF; border: 1px solid #DDE9E3; border-radius: 16px; padding: 22px 24px"><Image src={list} alt="" style="width: 72px; height: 72px; flex: none" width={144} /><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">為什麼有一筆錯，就全部不匯入？</h3><p style="margin: 0; color: #405651">資料庫會停在上一個正確的版本，不會有人看到只更新一半的數字。</p></div></article>
+<article class="c-hl" style="display: flex; gap: 20px; align-items: flex-start; background: #FFFFFF; border: 1px solid #DDE9E3; border-radius: 16px; padding: 22px 24px"><Image src={shield} alt="" style="width: 72px; height: 72px; flex: none" width={144} /><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">為什麼要兩個資料庫帳號？</h3><p style="margin: 0; color: #405651">AI 只拿到唯讀帳號，寫入權限留給匯入程式，寫錯查詢也改不到資料。</p></div></article>
+</div>
+</section>
+</main>
+</Base>

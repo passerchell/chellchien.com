@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+<Base title={`${note.data.title}｜Chell Chien`} description={note.data.summary}>
+  <Header current="notes" />
+  <main class="wrap" style="padding-top: 28px; padding-bottom: 64px">
+    <article class="prose">
+      <p style="margin: 0; font-weight: 600; color: #2A6F5E">{note.data.topic}</p>
+      <h1>{note.data.title}</h1>
+      <Content />
+    </article>
+  </main>
+</Base>
