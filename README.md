@@ -29,7 +29,7 @@ npm run dev      # http://localhost:4321
 1. 在 Route 53 註冊網域，開啟自動續約，記下 hosted zone ID。
 2. 在 **us-east-1** 用 CloudFormation 部署 `infra/site.yaml`。帳號裡已有 GitHub 的 OIDC provider 時，`CreateOidcProvider` 選 `false`。
 3. 在 GitHub repo 的 Settings → Environments 建立 `production`，Deployment branches 只允許 `main`。
-4. 把堆疊的 Outputs 填進 `production` 的 Variables：`AWS_ROLE_ARN`（DeployRoleArn）、`S3_BUCKET`（BucketName）、`CLOUDFRONT_ID`（DistributionId）。
+4. 把堆疊的 Outputs 填進 `production`。Secret：`AWS_ROLE_ARN`（DeployRoleArn，內含帳號 ID）。Variables：`S3_BUCKET`（BucketName）、`CLOUDFRONT_ID`（DistributionId）。
 5. Actions → Build and deploy → Run workflow。
 
 平常 push 到 `main` 只會檢查能不能 build，**不會自動上線**。
