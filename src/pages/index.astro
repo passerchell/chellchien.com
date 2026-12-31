@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { sortedNotes } from '../data/notes';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import NoteItem from '../components/NoteItem.astro';
@@ -9,7 +9,7 @@ import flow from '../assets/flow.webp';
 import giraffe from '../assets/giraffe.jpg';
 import hero from '../assets/hero.jpg';
 
-const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const notes = (await sortedNotes()).slice(0, 4);
 ---
 <Base title="Chell Chien｜個人數位工作室" description="簡瑋靜（Chell Chien）的個人數位工作室：經費管理系統、雲端與程式學習筆記，還有編織作品。">
 <svg aria-hidden="true" width="0" height="0" style="position: absolute"><defs><clipPath id="slant" clipPathUnits="objectBoundingBox"><path d="M.125 .012L.955 0Q1 0 .996 .08L.95 .93Q.945 1 .9 1L.04 1Q-.005 1 .004 .92L.072 .09Q.08 .015 .125 .012Z"/></clipPath></defs></svg>

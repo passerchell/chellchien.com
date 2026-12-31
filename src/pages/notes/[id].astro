@@ -9,12 +9,13 @@ export async function getStaticPaths() {
 }
 const { note } = Astro.props;
 const { Content } = await render(note);
+const day = note.data.date!.toISOString().slice(0, 10);
 ---
 <Base title={`${note.data.title}｜Chell Chien`} description={note.data.summary}>
   <Header current="notes" />
   <main class="wrap" style="padding-top: 28px; padding-bottom: 64px">
     <article class="prose">
-      <p style="margin: 0; font-weight: 600; color: #2A6F5E">{note.data.topic}</p>
+      <p style="margin: 0; font-weight: 600; color: #2A6F5E">{note.data.topic} · <time datetime={day}>{day.replaceAll('-', '/')}</time></p>
       <h1>{note.data.title}</h1>
       <Content />
     </article>

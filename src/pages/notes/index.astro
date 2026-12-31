@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import { sortedNotes } from '../../data/notes';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import NoteItem from '../../components/NoteItem.astro';
 
-const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const notes = (await sortedNotes()).filter((n) => !n.data.draft);
 ---
 <Base title="學習筆記｜Chell Chien" description="AWS、Linux、Docker 與問題排除的學習筆記。" noindex={notes.length === 0}>
   <Header current="notes" />

@@ -22,7 +22,7 @@ npm run dev      # http://localhost:4321
 | 專題頁 | `src/pages/projects/budget-assistant.astro` |
 | 首頁 | `src/pages/index.astro` |
 
-發布一篇筆記：寫好 Markdown 內容，把開頭的 `draft: true` 改成 `false`。選單的 Notes 會在第一篇發布後自動出現。
+發布一篇筆記：寫好 Markdown 內容，填上 `date`（例如 `2026-12-31`），把開頭的 `draft: true` 改成 `false`。發布的筆記依日期排，新的在前。選單的 Notes 會在第一篇發布後自動出現。
 
 ## 第一次上線
 
